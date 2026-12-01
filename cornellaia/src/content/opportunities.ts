@@ -39,9 +39,21 @@ export interface ProjectMentor {
   href?: string;
 }
 
+/** An outside organization the project is run with, shown in the project dialog. */
+export interface ProjectPartner {
+  /** The organization's name, used as the logo's alt text. */
+  name: string;
+  logoSrc: string;
+  /** Logo intrinsic size, so next/image can reserve the space. */
+  logoWidth: number;
+  logoHeight: number;
+  href?: string;
+}
+
 export interface TeamProject {
   title: string;
   mentors: ProjectMentor[];
+  partner?: ProjectPartner;
   /** A short summary for the card. */
   summary: string;
   /** The fuller description in the project dialog, one paragraph per entry. */
@@ -132,6 +144,13 @@ export const SPRING_2027_PROJECTS: TeamProject[] = [
       organizer("Rittik Bhattacharya", "Co-Lead of Cornell AI Alignment and co-leader of the policy reading group"),
       { name: "Kayla Schechter", position: "Co-mentor on the project, which CAIA runs with the Brooks Tech Policy Institute" },
     ],
+    partner: {
+      name: "Cornell Brooks School Tech Policy Institute",
+      logoSrc: "/partners/cornell-brooks-public-policy.svg",
+      logoWidth: 475,
+      logoHeight: 75,
+      href: "https://publicpolicy.cornell.edu/btpi/",
+    },
     summary:
       "Could AI inside military decision support systems push a conflict toward escalation that would otherwise have been avoided? The team builds a risk model to find out, jointly with the Brooks Tech Policy Institute.",
     details: [
