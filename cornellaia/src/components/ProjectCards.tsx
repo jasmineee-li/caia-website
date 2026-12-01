@@ -159,7 +159,7 @@ export default function ProjectCards({ projects, applyHref, proposeHref }: Proje
                           alt={active.partner.name}
                           width={active.partner.logoWidth}
                           height={active.partner.logoHeight}
-                          className="h-auto w-[15rem] max-w-full"
+                          className="h-auto w-[24rem] max-w-full"
                         />
                       </a>
                     ) : (
@@ -168,7 +168,7 @@ export default function ProjectCards({ projects, applyHref, proposeHref }: Proje
                         alt={active.partner.name}
                         width={active.partner.logoWidth}
                         height={active.partner.logoHeight}
-                        className="h-auto w-[15rem] max-w-full"
+                        className="h-auto w-[24rem] max-w-full"
                       />
                     )}
                   </div>

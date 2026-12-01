@@ -146,8 +146,8 @@ export const SPRING_2027_PROJECTS: TeamProject[] = [
     ],
     partner: {
       name: "Cornell Brooks School Tech Policy Institute",
-      logoSrc: "/partners/cornell-brooks-public-policy.svg",
-      logoWidth: 475,
+      logoSrc: "/partners/cornell-brooks-tech-policy-institute.svg",
+      logoWidth: 760,
       logoHeight: 75,
       href: "https://publicpolicy.cornell.edu/btpi/",
     },
