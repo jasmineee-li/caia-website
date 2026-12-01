@@ -17,6 +17,14 @@ const PAST_EVENT_IDS = [
 
 export const PAST_EVENTS = [
   {
+    title: "Technical Reading Group: Neurons as an Interpretable Basis",
+    embedUrl: "https://luma.com/embed/event/evt-YnrS7aK7stA5J4G/simple",
+  },
+  {
+    title: "Guest Talk: Alex Turner, Former Research Scientist at Google DeepMind",
+    embedUrl: "https://luma.com/embed/event/evt-JhBqWgkJumSz2Jb/simple",
+  },
+  {
     title: "Technical Reading Group: Automated AI R&D Risks",
     embedUrl: "https://luma.com/embed/event/evt-1Z6GkgsmkceRA2L/simple",
   },
