@@ -7,7 +7,7 @@ import Container from "@/components/ui/Container";
 import PageHeader from "@/components/ui/PageHeader";
 import ScrambleText from "@/components/ui/ScrambleText";
 import Section from "@/components/ui/Section";
-import { APPLICATIONS, FALL_2026_PROJECTS } from "@/content/opportunities";
+import { APPLICATIONS, SPRING_2027_PROJECTS } from "@/content/opportunities";
 import { RESEARCH_PAPERS } from "@/content/research";
 import { createPageMetadata } from "@/content/seo";
 
@@ -75,9 +75,9 @@ export default function ResearchPage() {
         </Container>
       </section>
 
-      <Section id="projects" eyebrow="This semester" title="Fall 2026 Projects">
+      <Section id="projects" eyebrow="This semester" title="Spring 2027 Projects">
         <ProjectCards
-          projects={FALL_2026_PROJECTS}
+          projects={SPRING_2027_PROJECTS}
           applyHref={APPLICATIONS.researchTeam}
           proposeHref={APPLICATIONS.projectProposal}
         />

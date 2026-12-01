@@ -39,9 +39,21 @@ export interface ProjectMentor {
   href?: string;
 }
 
+/** An outside organization the project is run with, shown in the project dialog. */
+export interface ProjectPartner {
+  /** The organization's name, used as the logo's alt text. */
+  name: string;
+  logoSrc: string;
+  /** Logo intrinsic size, so next/image can reserve the space. */
+  logoWidth: number;
+  logoHeight: number;
+  href?: string;
+}
+
 export interface TeamProject {
   title: string;
   mentors: ProjectMentor[];
+  partner?: ProjectPartner;
   /** A short summary for the card. */
   summary: string;
   /** The fuller description in the project dialog, one paragraph per entry. */
@@ -58,12 +70,7 @@ function organizer(name: string, position: string): ProjectMentor {
   return { name, position, imageSrc: member?.imageSrc, href: member?.websiteUrl ?? member?.linkedinUrl };
 }
 
-const JINZHOU = organizer(
-  "Jinzhou Wu",
-  "President of Cornell AI Alignment and former Pivotal AI Safety Fellow, working on AI motivations, values and cognition",
-);
-
-export const FALL_2026_PROJECTS: TeamProject[] = [
+export const SPRING_2027_PROJECTS: TeamProject[] = [
   {
     title: "Does Reward-Hacking RL Create a Split Persona?",
     mentors: [organizer("Jash Vira", "Co-Lead of Cornell AI Alignment")],
@@ -83,25 +90,35 @@ export const FALL_2026_PROJECTS: TeamProject[] = [
     topics: ["Reward Hacking", "Alignment Training"],
   },
   {
-    title: "Digital Homeostasis and AI Embodiment",
+    title: "Lazy Alignment",
     mentors: [
-      JINZHOU,
-      {
-        name: "Shuqin Ma",
-        position:
-          "Researcher in consciousness science and AI welfare, who has worked with Patrick Butlin and, before that, with Anil Seth at the Sussex Centre for Consciousness Science",
-        imageSrc: "/team/MENTOR_shuqin_ma.jpg",
-        href: "https://www.alphaxiv.org/@shuqin-ma",
-      },
+      organizer("Arya Datla", "Co-Lead of Cornell AI Alignment"),
+      organizer("Niranjan Nair", "Co-Lead of Cornell AI Alignment"),
     ],
     summary:
-      "Do language models actively maintain parts of their own internal state, as living things do? We perturb their activations and look for signs of regulation.",
+      "If a model is trained to act with low impact inside a sandbox, does it come out more aligned everywhere else? A pilot on a small model suggested it might, and this project tests whether that scales.",
     details: [
-      "Debates about AI embodiment often assume that a body is required. A different view, drawn from work on life and consciousness, treats embodiment as self-maintenance: a system is embodied to the degree that it actively keeps some of its own variables within bounds. That view does not depend on the substrate, and it makes predictions that can be tested inside a language model.",
-      "The team will perturb a model’s activations, release the perturbation, and look for signatures of active regulation, such as overshoot, error that shrinks over time, and correction carried by more than one pathway, as opposed to a passive drift back to the mean. The tools are linear probes, sparse autoencoders and activation steering on open models such as Gemma and Qwen, and we may also search for the internal directions a model restores after random noise.",
-      "The results could bear on how models represent themselves and on questions of AI welfare. The project suits students interested in interpretability, cognitive science or philosophy of mind.",
+      "Lazy alignment is the idea that training a model for low-impact behavior in a controlled sandbox may generalize into a more aligned persona overall, without anyone having to specify good behavior task by task. A pilot on a smaller model found positive results, and this project asks whether the approach scales to larger ones and whether evaluation awareness can be controlled for.",
+      "The setup compares three models in a server-like reinforcement learning environment: a base model, a control trained for software capabilities alone, and a low-impact model trained for both capability and restraint. Low impact is measured by how many out-of-scope actions a model takes and how many irreversible choices it makes while completing a task. Training uses DPO and NLL with LoRA adapters, and all three models are then run through broad alignment benchmarks to see whether rewarding low impact carries over.",
+      "The project suits students with a background in linear algebra and statistics who are curious about alignment and RL environments. No prior work in AI safety is assumed.",
     ],
-    topics: ["Interpretability", "Cognitive Science"],
+    expectations: [
+      "Design the training environments for the control and low-impact models",
+      "Interpret results across the base, control and low-impact models",
+      "Produce figures and write sections of the final paper",
+    ],
+    topics: ["Alignment Training", "Evaluation"],
+  },
+  {
+    title: "Misaligned Rationalization",
+    mentors: [organizer("Suvadip Sana", "Co-Lead of Cornell AI Alignment")],
+    summary:
+      "Some models will take a misaligned action in one particular scenario and argue that it was justified, while refusing the same action everywhere else. This project studies that pattern and what sets it off.",
+    details: [
+      "Misaligned rationalization names a failure mode where a model takes a misaligned action in one particular setting and constructs a justification for it, while declining to take that action otherwise. The inconsistency is what makes it worth studying, since a model that refuses by default can still be brought to act and to defend having acted, and an evaluation run in the wrong setting would see none of it.",
+      "The project is at an early stage and is being developed with a collaborator at the University of Rochester. The scope and the methods are still open, so students joining now would help shape the question as much as answer it.",
+    ],
+    topics: ["Deception", "Evaluation"],
   },
   {
     title: "Physical AI Safety",
@@ -122,17 +139,24 @@ export const FALL_2026_PROJECTS: TeamProject[] = [
     topics: ["Biosecurity", "Robotics"],
   },
   {
-    title: "AI Policy and Governance",
+    title: "AI-DSS Military Escalation",
     mentors: [
-      organizer("Elle Kim", "Co-Lead of Cornell AI Alignment and co-leader of the policy reading group"),
       organizer("Rittik Bhattacharya", "Co-Lead of Cornell AI Alignment and co-leader of the policy reading group"),
+      { name: "Kayla Schechter", position: "Co-mentor on the project, which CAIA runs with the Brooks Tech Policy Institute" },
     ],
+    partner: {
+      name: "Cornell Brooks School Tech Policy Institute",
+      logoSrc: "/partners/cornell-brooks-public-policy.svg",
+      logoWidth: 475,
+      logoHeight: 75,
+      href: "https://publicpolicy.cornell.edu/btpi/",
+    },
     summary:
-      "The team picks a focused question in AI governance, such as regulation or compute, and writes a policy report for decision-makers.",
+      "Could AI inside military decision support systems push a conflict toward escalation that would otherwise have been avoided? The team builds a risk model to find out, jointly with the Brooks Tech Policy Institute.",
     details: [
-      "A policy research project on how governments and institutions can govern increasingly capable AI, ending in a policy report written for decision-makers.",
-      "The team will choose a focused question together early in the semester. Possible directions include how governments could regulate frontier models, how compute governance and export controls work in practice, and how advanced AI could change work, the economy and the balance of power. From there the team will review the relevant research and policy documents and develop concrete recommendations.",
-      "No technical background is required. The project suits students interested in law, economics, government or public policy as well as computer science.",
+      "Militaries are beginning to put AI into decision support systems, where it shapes which options a commander sees and how quickly they have to choose between them. This project asks how plausible it is that such systems drive escalation severe enough to count as an existential risk, rather than taking either the alarm or the reassurance on trust.",
+      "The work is deliberately early. Students admitted to it will develop the project through Spring 2027 alongside CAIA and the Brooks Tech Policy Institute, with real agency over its direction and its outcomes. The likely shape, to be settled in a brainstorming session between mentors, mentees and TPI fellows after recruitment, is a risk model at the organizational level of how adopting frontier models in decision support changes the space of military behaviors.",
+      "The team is looking for three to five governance-minded members, and especially welcomes anyone drawn to rationalist analysis of existential risk. Backgrounds in risk modeling and simulation, critical policy analysis, military organizational behavior or technical AI safety in simulated environments all fit well, and the weekly commitment is flexible.",
     ],
     topics: ["Policy", "Governance"],
   },

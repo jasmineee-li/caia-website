@@ -143,6 +143,37 @@ export default function ProjectCards({ projects, applyHref, proposeHref }: Proje
                   </ul>
                 </div>
               )}
+              {active.partner && (
+                <div className="mt-8 border-t border-slate-200 pt-5">
+                  <h4 className="mono-label text-slate-500">In partnership with</h4>
+                  <div className="mt-4">
+                    {active.partner.href ? (
+                      <a
+                        href={active.partner.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="focus-ring inline-block transition-opacity hover:opacity-70"
+                      >
+                        <Image
+                          src={active.partner.logoSrc}
+                          alt={active.partner.name}
+                          width={active.partner.logoWidth}
+                          height={active.partner.logoHeight}
+                          className="h-auto w-[15rem] max-w-full"
+                        />
+                      </a>
+                    ) : (
+                      <Image
+                        src={active.partner.logoSrc}
+                        alt={active.partner.name}
+                        width={active.partner.logoWidth}
+                        height={active.partner.logoHeight}
+                        className="h-auto w-[15rem] max-w-full"
+                      />
+                    )}
+                  </div>
+                </div>
+              )}
               <div className="mt-8 border-t border-slate-200 pt-5">
                 <h4 className="mono-label text-slate-500">{active.mentors.length > 1 ? "Mentors" : "Mentor"}</h4>
                 <ul className="mt-4 space-y-4">
