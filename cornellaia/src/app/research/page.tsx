@@ -79,7 +79,7 @@ export default function ResearchPage() {
         <ProjectCards
           projects={SPRING_2027_PROJECTS}
           applyHref={APPLICATIONS.researchTeam}
-          proposeHref={APPLICATIONS.projectProposal}
+          grantHref={APPLICATIONS.researchGrant}
         />
       </Section>
 

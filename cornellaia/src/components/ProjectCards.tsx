@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import ApplicationButton from "@/components/ApplicationButton";
 import Arrow from "@/components/ui/Arrow";
-import HalftoneField from "@/components/ui/HalftoneField";
+import ProjectVisual from "@/components/ui/ProjectVisual";
 import { TopicTags } from "@/components/ui/Tag";
 import type { TeamProject } from "@/content/opportunities";
 
@@ -18,15 +18,15 @@ interface ProjectCardsProps {
   projects: TeamProject[];
   /** The research team application, or null while it is not open yet. */
   applyHref: string | null;
-  /** The form for proposing a project of your own. */
-  proposeHref?: string | null;
+  /** The research grant form, for bringing a project of your own. */
+  grantHref?: string | null;
 }
 
 /**
  * This semester's research team projects as cards. Each card opens a dialog with the
  * full description, the mentors and the application.
  */
-export default function ProjectCards({ projects, applyHref, proposeHref }: ProjectCardsProps) {
+export default function ProjectCards({ projects, applyHref, grantHref }: ProjectCardsProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [active, setActive] = useState<TeamProject | null>(null);
 
@@ -42,8 +42,15 @@ export default function ProjectCards({ projects, applyHref, proposeHref }: Proje
         {projects.map((project) => (
           <article
             key={project.title}
-            className="group relative flex min-h-[16rem] flex-col rounded-[8px] bg-panel p-6 transition-[background-color,box-shadow] duration-200 hover:bg-white hover:shadow-[inset_0_0_0_1px_var(--rule)] focus-within:bg-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue sm:min-h-[18rem] sm:p-8"
+            className="group relative isolate flex min-h-[16rem] flex-col overflow-hidden rounded-[8px] bg-panel p-6 transition-[background-color,box-shadow] duration-200 hover:bg-white hover:shadow-[inset_0_0_0_1px_var(--rule)] focus-within:bg-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue sm:min-h-[18rem] sm:p-8"
           >
+            <ProjectVisual
+              variant={project.visual}
+              fade="corner"
+              pitch={13}
+              maxRadius={3.8}
+              className="absolute bottom-0 right-0 -z-10 h-[66%] w-[62%] opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+            />
             <div className="flex items-start justify-between gap-6">
               <ProjectTopics topics={project.topics} />
               <span
@@ -73,20 +80,21 @@ export default function ProjectCards({ projects, applyHref, proposeHref }: Proje
         ))}
 
         <article className="flex min-h-[16rem] flex-col rounded-[8px] border border-dashed border-slate-300 p-6 sm:min-h-[18rem] sm:p-8">
-          <p className="mono-label text-slate-500">Coming soon</p>
-          <h3 className="mt-5 font-display text-[1.5rem] leading-[1.2] text-slate-500 sm:text-[1.75rem]">More Projects</h3>
+          <p className="mono-label text-slate-500">Your own project</p>
+          <h3 className="mt-5 font-display text-[1.5rem] leading-[1.2] sm:text-[1.75rem]">Research Grant</h3>
           <p className="mt-4 text-[0.9375rem] leading-[1.65] text-slate-600">
-            We’re still adding projects for this semester. Have an idea of your own? Send us a project proposal.
+            Already working on something of your own? Apply for up to $800 toward compute, API credits and research
+            tools, alongside mentorship from our research team. Projects at any stage are welcome.
           </p>
-          {proposeHref && (
+          {grantHref && (
             <p className="mt-auto pt-6">
               <a
-                href={proposeHref}
+                href={grantHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group text-link inline-flex items-center text-[0.9375rem]"
               >
-                Submit a Project Proposal
+                Apply for a Research Grant
                 <Arrow direction="out" className="ml-1.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </p>
@@ -106,7 +114,7 @@ export default function ProjectCards({ projects, applyHref, proposeHref }: Proje
         {active && (
           <div>
             <div className="grid-paper relative isolate overflow-hidden border-b border-grid px-6 pb-8 pt-6 sm:px-10 sm:pb-10 sm:pt-8">
-              <HalftoneField color="#0c4da2" className="absolute inset-y-0 right-0 -z-10 w-[45%]" />
+              <ProjectVisual variant={active.visual} pitch={15} maxRadius={4.2} className="absolute inset-y-0 right-0 -z-10 w-[60%]" />
               <div className="flex items-start justify-between gap-6">
                 <ProjectTopics topics={active.topics} className="pt-1.5" />
                 <button
@@ -126,9 +134,20 @@ export default function ProjectCards({ projects, applyHref, proposeHref }: Proje
             </div>
             <div className="px-6 pb-8 pt-7 sm:px-10 sm:pb-10">
               <div className="space-y-4 text-[1.0625rem] leading-[1.7] text-slate-600">
-                {(active.details ?? [active.summary]).map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+                {(active.details ?? [active.summary]).map((block, index) =>
+                  typeof block === "string" ? (
+                    <p key={index}>{block}</p>
+                  ) : (
+                    <ol key={index} className="space-y-3">
+                      {block.steps.map((step, step_index) => (
+                        <li key={step} className="flex gap-3.5">
+                          <span className="mono-caption shrink-0 pt-[0.35rem] text-blue">{step_index + 1}</span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  ),
+                )}
               </div>
               {active.expectations && active.expectations.length > 0 && (
                 <div className="mt-8 border-t border-slate-200 pt-5">

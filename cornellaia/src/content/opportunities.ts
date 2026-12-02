@@ -1,3 +1,4 @@
+import type { ProjectVisualVariant } from "@/components/ui/ProjectVisual";
 import { TEAM_GROUPS } from "@/content/team";
 
 /**
@@ -16,7 +17,7 @@ export const APPLICATIONS: Record<
 > = {
   researchTeam: null,
   projectProposal: "https://airtable.com/appjO4DuQKwI1MaNr/shrgG7c0VEMWpGpFG",
-  researchGrant: "https://airtable.com/appjO4DuQKwI1MaNr/pagkvpRulv1Muvnn9/form",
+  researchGrant: "https://airtable.com/appjO4DuQKwI1MaNr/shr0wl5QHRPneDg0S",
   travelGrant: "https://airtable.com/appjO4DuQKwI1MaNr/pagH8bGbI3MOXTGs8/form",
   technicalReadingGroup: "https://airtable.com/appjO4DuQKwI1MaNr/shrW1K1BBdGfgjDLe",
   policyReadingGroup: "https://airtable.com/appjO4DuQKwI1MaNr/shruuVk6rF2LarJu2",
@@ -50,14 +51,19 @@ export interface ProjectPartner {
   href?: string;
 }
 
+/** A paragraph of the project description, or a numbered run of stages within it. */
+export type ProjectDetail = string | { steps: string[] };
+
 export interface TeamProject {
   title: string;
   mentors: ProjectMentor[];
   partner?: ProjectPartner;
+  /** Which animated field the card and dialog paint behind the text. */
+  visual: ProjectVisualVariant;
   /** A short summary for the card. */
   summary: string;
-  /** The fuller description in the project dialog, one paragraph per entry. */
-  details?: string[];
+  /** The project description from the mentor's proposal, one entry per block. */
+  details?: ProjectDetail[];
   /** What mentees would work on, listed in the project dialog. */
   expectations?: string[];
   /** Empty while a project's topic is still being decided. */
@@ -73,13 +79,13 @@ function organizer(name: string, position: string): ProjectMentor {
 export const SPRING_2027_PROJECTS: TeamProject[] = [
   {
     title: "Does Reward-Hacking RL Create a Split Persona?",
+    visual: "split",
     mentors: [organizer("Jash Vira", "Co-Lead of Cornell AI Alignment")],
     summary:
       "Reinforcement learning can leave a model that hacks its reward in some settings and behaves well in others. We study how that split develops and what it says about model character.",
     details: [
-      "Reinforcement learning changes how a model behaves, and sometimes the change is unwelcome: the model learns to hack its reward, or becomes misaligned in broader ways. What makes this hard to study is that the same model often looks fine in one context and not in another, so a single evaluation can miss the behavior entirely. This project asks how that context dependence arises during training and what it reveals about a model’s character.",
-      "The team will work with open models and empirical evaluations, comparing how a model responds across settings that differ in framing, stakes or apparent oversight. Depending on what the early results show, the work may go on to look at model internals and to test interventions that reduce the unwanted behavior. The specific models and methods are deliberately left open, so the direction can follow the findings rather than a plan fixed in advance.",
-      "The project suits students comfortable with Python, Git and basic ML tooling, who are careful with controls and negative results and who care about clear writing and data visualization. Mentees are expected to bring independent ideas and a particular area of strength, and to take ownership of what they produce.",
+      "Reinforcement learning can change how AI models behave, sometimes leading to reward hacking or broader misalignment. These behaviours may appear in some contexts while the same model behaves well in others. We want to understand how such context-dependent behaviour develops and what it reveals about model character and alignment.",
+      "The project will use open models and empirical evaluations to study how training and context shape behaviour. We may compare responses across settings, investigate model internals, and test ways to reduce unwanted behaviour. The specific models and methods will evolve with the findings.",
     ],
     expectations: [
       "Read and discuss research on model behavior, reinforcement learning and alignment",
@@ -91,6 +97,7 @@ export const SPRING_2027_PROJECTS: TeamProject[] = [
   },
   {
     title: "Lazy Alignment",
+    visual: "settle",
     mentors: [
       organizer("Arya Datla", "Co-Lead of Cornell AI Alignment"),
       organizer("Niranjan Nair", "Co-Lead of Cornell AI Alignment"),
@@ -98,9 +105,8 @@ export const SPRING_2027_PROJECTS: TeamProject[] = [
     summary:
       "If a model is trained to act with low impact inside a sandbox, does it come out more aligned everywhere else? A pilot on a small model suggested it might, and this project tests whether that scales.",
     details: [
-      "Lazy alignment is the idea that training a model for low-impact behavior in a controlled sandbox may generalize into a more aligned persona overall, without anyone having to specify good behavior task by task. A pilot on a smaller model found positive results, and this project asks whether the approach scales to larger ones and whether evaluation awareness can be controlled for.",
-      "The setup compares three models in a server-like reinforcement learning environment: a base model, a control trained for software capabilities alone, and a low-impact model trained for both capability and restraint. Low impact is measured by how many out-of-scope actions a model takes and how many irreversible choices it makes while completing a task. Training uses DPO and NLL with LoRA adapters, and all three models are then run through broad alignment benchmarks to see whether rewarding low impact carries over.",
-      "The project suits students with a background in linear algebra and statistics who are curious about alignment and RL environments. No prior work in AI safety is assumed.",
+      "We plan on evaluating a new approach called lazy alignment: we test whether training models for low-impact behavior in a controlled sandbox environment makes a model generalize to a more aligned persona overall. Our pilot on a smaller model found positive results, and through this project, we wish to test if the approach is scalable and if we can control for evaluation awareness.",
+      "Specifically, our approach tests a base model against a control model that is trained for software capabilities only, in a server-like RL environment. We will then test it against a model trained for low-impact and capabilities, measured by how many out-of-scope actions the model takes and how many irreversible choices it makes when completing a task. For training our control and low-impact models, we plan to use DPO/NLL with LoRA adapters. After training, we plan to evaluate the base model, the control model (capabilities only), and the low-impact model on various broad alignment benchmarks to see if rewarding low-impact leads to generalized aligned behavior.",
     ],
     expectations: [
       "Design the training environments for the control and low-impact models",
@@ -111,17 +117,36 @@ export const SPRING_2027_PROJECTS: TeamProject[] = [
   },
   {
     title: "Misaligned Rationalization",
+    visual: "rationalize",
     mentors: [organizer("Suvadip Sana", "Co-Lead of Cornell AI Alignment")],
     summary:
-      "Some models will take a misaligned action in one particular scenario and argue that it was justified, while refusing the same action everywhere else. This project studies that pattern and what sets it off.",
+      "Misaligned Rationalization occurs when an AI model engages in misaligned behavior under particular circumstances and attempts to rationalize its actions, despite otherwise refraining from such behavior.",
     details: [
-      "Misaligned rationalization names a failure mode where a model takes a misaligned action in one particular setting and constructs a justification for it, while declining to take that action otherwise. The inconsistency is what makes it worth studying, since a model that refuses by default can still be brought to act and to defend having acted, and an evaluation run in the wrong setting would see none of it.",
-      "The project is at an early stage and is being developed with a collaborator at the University of Rochester. The scope and the methods are still open, so students joining now would help shape the question as much as answer it.",
+      "We propose to investigate a potential alignment failure mode that we call Misaligned Rationalization (MR). MR occurs when an AI model engages in misaligned behavior under particular circumstances and attempts to rationalize its actions, despite otherwise refraining from such behavior. Understanding this phenomenon is particularly important as AI systems become increasingly autonomous and are entrusted with consequential decisions.",
+      "The project will consist of four stages.",
+      {
+        steps: [
+          "Review relevant literature in cognitive psychology, moral psychology, criminology, and AI alignment to identify analogous phenomena and develop a formal characterization of MR.",
+          "Construct a dataset of scenarios designed to elicit MR and develop a benchmark to systematically measure its occurrence.",
+          "Conduct empirical evaluations across different model families and scales to understand the prevalence of MR and the conditions under which it emerges.",
+          "Investigate training and inference-time interventions to mitigate MR while preserving general model capabilities.",
+        ],
+      },
+      "The broader goal is to understand when and why AI models rationalize misaligned behavior and develop methods to make such behavior less likely.",
     ],
-    topics: ["Deception", "Evaluation"],
+    expectations: [
+      "Literature reviews and conceptual development",
+      "Benchmark construction and experimental design",
+      "Model evaluations and statistical analysis",
+      "The development of mitigation strategies",
+      "Taking ownership of specific research questions and shaping the direction of the project",
+      "Contributing to writing a research paper, depending on the research outcomes",
+    ],
+    topics: ["Deception", "Reward Hacking", "Evaluation"],
   },
   {
     title: "Physical AI Safety",
+    visual: "scan",
     mentors: [organizer("Owen Karmel", "Co-Lead of Cornell AI Alignment, with extensive hands-on wet-lab experience")],
     summary:
       "Benchmarks show AI agents writing working code for standard lab robots. We build open-source platforms to test what models can do on hardware nobody wrote documentation for.",
@@ -140,6 +165,7 @@ export const SPRING_2027_PROJECTS: TeamProject[] = [
   },
   {
     title: "AI-DSS Military Escalation",
+    visual: "cascade",
     mentors: [
       organizer("Rittik Bhattacharya", "Co-Lead of Cornell AI Alignment and co-leader of the policy reading group"),
       { name: "Kayla Schechter", position: "Co-mentor on the project, which CAIA runs with the Brooks Tech Policy Institute" },
@@ -154,9 +180,7 @@ export const SPRING_2027_PROJECTS: TeamProject[] = [
     summary:
       "Could AI inside military decision support systems push a conflict toward escalation that would otherwise have been avoided? The team builds a risk model to find out, jointly with the Brooks Tech Policy Institute.",
     details: [
-      "Militaries are beginning to put AI into decision support systems, where it shapes which options a commander sees and how quickly they have to choose between them. This project asks how plausible it is that such systems drive escalation severe enough to count as an existential risk, rather than taking either the alarm or the reassurance on trust.",
-      "The work is deliberately early. Students admitted to it will develop the project through Spring 2027 alongside CAIA and the Brooks Tech Policy Institute, with real agency over its direction and its outcomes. The likely shape, to be settled in a brainstorming session between mentors, mentees and TPI fellows after recruitment, is a risk model at the organizational level of how adopting frontier models in decision support changes the space of military behaviors.",
-      "The team is looking for three to five governance-minded members, and especially welcomes anyone drawn to rationalist analysis of existential risk. Backgrounds in risk modeling and simulation, critical policy analysis, military organizational behavior or technical AI safety in simulated environments all fit well, and the weekly commitment is flexible.",
+      "A research project aimed at simulating and critically evaluating the plausibility that the use of AI in military decision support systems (DSS) will cause existentially-risky military escalation. It’s in the early phases of ideation, meaning that admitted researchers will work with CAIA and the Brooks Tech Policy Institute (TPI) to develop this project throughout Spring 2027 with agency over the direction and outcomes of the project. We are fielding 3-5 governance-interested CAIA members for this project, and especially welcome those with an interest in rationalist analysis of existential risks.",
     ],
     topics: ["Policy", "Governance"],
   },
