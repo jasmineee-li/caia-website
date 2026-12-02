@@ -14,7 +14,7 @@ export const APPLICATIONS: Record<
   | "organizer",
   string | null
 > = {
-  researchTeam: null,
+  researchTeam: "https://airtable.com/appjO4DuQKwI1MaNr/pagTZAtps0oQYUrrY/form",
   projectProposal: "https://airtable.com/appjO4DuQKwI1MaNr/shrgG7c0VEMWpGpFG",
   researchGrant: "https://airtable.com/appjO4DuQKwI1MaNr/shr0wl5QHRPneDg0S",
   travelGrant: "https://airtable.com/appjO4DuQKwI1MaNr/pagH8bGbI3MOXTGs8/form",
