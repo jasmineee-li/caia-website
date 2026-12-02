@@ -1,4 +1,3 @@
-import type { ProjectVisualVariant } from "@/components/ui/ProjectVisual";
 import { TEAM_GROUPS } from "@/content/team";
 
 /**
@@ -58,8 +57,6 @@ export interface TeamProject {
   title: string;
   mentors: ProjectMentor[];
   partner?: ProjectPartner;
-  /** Which animated field the card and dialog paint behind the text. */
-  visual: ProjectVisualVariant;
   /** A short summary for the card. */
   summary: string;
   /** The project description from the mentor's proposal, one entry per block. */
@@ -79,7 +76,6 @@ function organizer(name: string, position: string): ProjectMentor {
 export const SPRING_2027_PROJECTS: TeamProject[] = [
   {
     title: "Does Reward-Hacking RL Create a Split Persona?",
-    visual: "split",
     mentors: [organizer("Jash Vira", "Co-Lead of Cornell AI Alignment")],
     summary:
       "Reinforcement learning can leave a model that hacks its reward in some settings and behaves well in others. We study how that split develops and what it says about model character.",
@@ -97,7 +93,6 @@ export const SPRING_2027_PROJECTS: TeamProject[] = [
   },
   {
     title: "Lazy Alignment",
-    visual: "settle",
     mentors: [
       organizer("Arya Datla", "Co-Lead of Cornell AI Alignment"),
       organizer("Niranjan Nair", "Co-Lead of Cornell AI Alignment"),
@@ -117,7 +112,6 @@ export const SPRING_2027_PROJECTS: TeamProject[] = [
   },
   {
     title: "Misaligned Rationalization",
-    visual: "rationalize",
     mentors: [organizer("Suvadip Sana", "Co-Lead of Cornell AI Alignment")],
     summary:
       "Misaligned Rationalization occurs when an AI model engages in misaligned behavior under particular circumstances and attempts to rationalize its actions, despite otherwise refraining from such behavior.",
@@ -146,7 +140,6 @@ export const SPRING_2027_PROJECTS: TeamProject[] = [
   },
   {
     title: "Physical AI Safety",
-    visual: "scan",
     mentors: [organizer("Owen Karmel", "Co-Lead of Cornell AI Alignment, with extensive hands-on wet-lab experience")],
     summary:
       "Benchmarks show AI agents writing working code for standard lab robots. We build open-source platforms to test what models can do on hardware nobody wrote documentation for.",
@@ -165,7 +158,6 @@ export const SPRING_2027_PROJECTS: TeamProject[] = [
   },
   {
     title: "AI-DSS Military Escalation",
-    visual: "cascade",
     mentors: [
       organizer("Rittik Bhattacharya", "Co-Lead of Cornell AI Alignment and co-leader of the policy reading group"),
       { name: "Kayla Schechter", position: "Co-mentor on the project, which CAIA runs with the Brooks Tech Policy Institute" },

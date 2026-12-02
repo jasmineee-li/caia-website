@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import ApplicationButton from "@/components/ApplicationButton";
 import Arrow from "@/components/ui/Arrow";
-import ProjectVisual from "@/components/ui/ProjectVisual";
+import HalftoneField from "@/components/ui/HalftoneField";
 import { TopicTags } from "@/components/ui/Tag";
 import type { TeamProject } from "@/content/opportunities";
 
@@ -42,15 +42,8 @@ export default function ProjectCards({ projects, applyHref, grantHref }: Project
         {projects.map((project) => (
           <article
             key={project.title}
-            className="group relative isolate flex min-h-[16rem] flex-col overflow-hidden rounded-[8px] bg-panel p-6 transition-[background-color,box-shadow] duration-200 hover:bg-white hover:shadow-[inset_0_0_0_1px_var(--rule)] focus-within:bg-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue sm:min-h-[18rem] sm:p-8"
+            className="group relative flex min-h-[16rem] flex-col rounded-[8px] bg-panel p-6 transition-[background-color,box-shadow] duration-200 hover:bg-white hover:shadow-[inset_0_0_0_1px_var(--rule)] focus-within:bg-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue sm:min-h-[18rem] sm:p-8"
           >
-            <ProjectVisual
-              variant={project.visual}
-              fade="corner"
-              pitch={13}
-              maxRadius={3.8}
-              className="absolute bottom-0 right-0 -z-10 h-[66%] w-[62%] opacity-90 transition-opacity duration-300 group-hover:opacity-100"
-            />
             <div className="flex items-start justify-between gap-6">
               <ProjectTopics topics={project.topics} />
               <span
@@ -114,7 +107,7 @@ export default function ProjectCards({ projects, applyHref, grantHref }: Project
         {active && (
           <div>
             <div className="grid-paper relative isolate overflow-hidden border-b border-grid px-6 pb-8 pt-6 sm:px-10 sm:pb-10 sm:pt-8">
-              <ProjectVisual variant={active.visual} pitch={15} maxRadius={4.2} className="absolute inset-y-0 right-0 -z-10 w-[60%]" />
+              <HalftoneField color="#0c4da2" className="absolute inset-y-0 right-0 -z-10 w-[45%]" />
               <div className="flex items-start justify-between gap-6">
                 <ProjectTopics topics={active.topics} className="pt-1.5" />
                 <button
