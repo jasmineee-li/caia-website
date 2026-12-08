@@ -17,12 +17,12 @@ const PAST_EVENT_IDS = [
 
 export const PAST_EVENTS = [
   {
-    title: "Scott Aaronson (UT Austin, formerly OpenAI Superalignment): Are We Cooked?",
-    embedUrl: "https://luma.com/embed/event/evt-jZchVF48NxtBJfv/simple",
-  },
-  {
     title: "Technical Reading Group: Mechanistic Shaping",
     embedUrl: "https://luma.com/embed/event/evt-HkEFK4JTVfJsc0Z/simple",
+  },
+  {
+    title: "Scott Aaronson (UT Austin, formerly OpenAI Superalignment): Are We Cooked?",
+    embedUrl: "https://luma.com/embed/event/evt-jZchVF48NxtBJfv/simple",
   },
   {
     title: "Technical Reading Group: Neurons as an Interpretable Basis",
